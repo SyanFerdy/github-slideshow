@@ -1,0 +1,155 @@
+<title>Dossier partenaires Yaar Prix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one-pager lisible, bandeau vert de la marque, colonnes qui passent à une seule sur téléphone */
+:root{
+  --bg:#f3f5ef; --surface:#ffffff; --fg:#17251b; --muted:#56655a; --line:#d9e0d4;
+  --brand:#1d5a36; --brand-ink:#ffffff; --millet:#e2a72e; --millet-soft:#fbefd2; --good-soft:#dcf1e3;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1712; --surface:#17221b; --fg:#e7eee8; --muted:#9aaa9f; --line:#2a3a2f;
+  --brand:#1f4d31; --brand-ink:#eef5ef; --millet:#f0bd4f; --millet-soft:#3a2f14; --good-soft:#163524; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1712; --surface:#17221b; --fg:#e7eee8; --muted:#9aaa9f; --line:#2a3a2f;
+  --brand:#1f4d31; --brand-ink:#eef5ef; --millet:#f0bd4f; --millet-soft:#3a2f14; --good-soft:#163524; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.12;text-wrap:balance;margin:0}
+p,ul,ol{margin:0}
+.hero{background:var(--brand);color:var(--brand-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:2.5rem}
+.hero .wrap{display:grid;gap:14px}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem)}
+.hero h1 span{color:var(--millet)}
+.hero p{max-width:60ch;font-size:1.08rem;opacity:.92}
+main .wrap{display:grid;gap:40px;padding-block:36px 48px}
+section{display:grid;gap:16px;min-width:0}
+h2{font-size:1.5rem}
+.lead{color:var(--muted);max-width:65ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.box h3{font-size:1.05rem}
+.box p{color:var(--muted);font-size:.93rem}
+.fig{font-family:var(--display);font-weight:800;font-size:1.9rem;color:var(--brand);font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fig{color:var(--millet)}}
+:root[data-theme="dark"] .fig{color:var(--millet)}
+.example{background:var(--millet-soft);border-radius:12px;padding:18px;display:grid;gap:10px}
+.example .calc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-variant-numeric:tabular-nums}
+.example .calc b{text-align:right}
+.example .total{border-top:1px solid var(--line);padding-top:8px;font-family:var(--display);font-size:1.2rem}
+.small{font-size:.82rem;color:var(--muted)}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.93rem}
+th,td{text-align:left;padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--good-soft);white-space:nowrap}
+.tag.later{background:var(--millet-soft)}
+.steps{display:grid;gap:10px;padding-left:1.2em}
+.steps li{padding-left:4px}
+.ask{background:var(--surface);border:2px solid var(--brand);border-radius:14px;padding:20px;display:grid;gap:12px}
+.contact{border:1.5px dashed var(--muted);border-radius:10px;padding:12px 14px;color:var(--muted);font-size:.93rem}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:.8rem}
+footer ul{display:grid;gap:4px;padding-left:1.1em}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--millet);outline-offset:2px}
+@media (max-width:720px){.cols,.cols.two{grid-template-columns:1fr}}
+</style>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Dossier partenaires · Burkina Faso · décembre 2026</div>
+  <h1>Yaar<span>·</span>Prix : le bon prix, au bon marché, au bon moment</h1>
+  <p>Une application mobile gratuite pour les producteurs. Ils y signalent et comparent les prix des marchés, décident s'il vaut mieux vendre ou stocker, et vendent directement aux acheteurs. « Yaar » veut dire « marché » en mooré.</p>
+</div></header>
+
+<main><div class="wrap">
+
+<section>
+  <h2>Le problème</h2>
+  <div class="cols">
+    <div class="box"><div class="fig">Oct.–nov.</div><h3>Tout le monde vend en même temps</h3><p>La récolte est concentrée sur deux mois, alors que la demande est étalée sur l'année. Les prix tombent au plus bas au moment où les familles ont le plus besoin d'argent.</p></div>
+    <div class="box"><div class="fig">5 à 7 jours</div><h3>De retard sur les prix</h3><p>Les services d'information par SMS arrivent en retard et les prix ont déjà changé. Les bulletins officiels sont mensuels et peu lisibles pour un producteur.</p></div>
+    <div class="box"><div class="fig">1 seul acheteur</div><h3>Le commerçant fixe le prix</h3><p>Sans savoir ce qui se paie à Bobo, Ouaga ou Dédougou, le producteur accepte le prix proposé au village. L'État lui-même lance un plan d'achat direct pour réduire le poids des intermédiaires.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>La solution</h2>
+  <div class="cols two">
+    <div class="box"><h3>Prix du marché</h3><p>Prix médian sur 21 jours, par produit et par marché, en FCFA/kg et par sac. Le marché le plus cher et l'écart entre marchés sont visibles en un coup d'œil.</p></div>
+    <div class="box"><h3>Signaler un prix</h3><p>Chaque producteur ou relais saisit le prix vu au marché, en kg, en tine ou en sac de 50 ou 100 kg. Les prix sont mis à jour en continu, pas une fois par mois.</p></div>
+    <div class="box"><h3>Vendre ou stocker ?</h3><p>Le gain net est calculé selon le mois de vente, avec les pertes au stockage et le coût des sacs triple fond (PICS).</p></div>
+    <div class="box"><h3>Annonces de vente</h3><p>Producteurs et coopératives publient leurs stocks. Les acheteurs les appellent directement.</p></div>
+  </div>
+  <div class="example">
+    <h3>Exemple de calcul : 10 sacs de maïs, vendus en décembre ou stockés jusqu'en juillet</h3>
+    <div class="calc">
+      <span>Vente aujourd'hui à 165 FCFA/kg</span><b>165 000 FCFA</b>
+      <span>Prix attendu en juillet, selon le profil saisonnier moyen</span><b>≈ 222 FCFA/kg</b>
+      <span>Pertes en sacs PICS (environ 21 kg)</span><b>− 4 700 FCFA</b>
+      <span>Achat de 10 sacs PICS</span><b>− 15 000 FCFA</b>
+      <span class="total">Gain net estimé en stockant</span><b class="total">≈ + 37 600 FCFA</b>
+    </div>
+    <p class="small">Estimation de l'application, à valider sur le terrain pendant le pilote. La hausse réelle dépend de la campagne, de la sécurité et des décisions publiques.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Qui gagne quoi</h2>
+  <p class="lead">L'application reste gratuite pour les producteurs : ce sont eux qui alimentent les prix. Les revenus viennent des organisations qui profitent de prix fiables et de ventes plus directes.</p>
+  <div class="table"><table>
+    <thead><tr><th>Partenaire</th><th>Ce qu'il obtient</th><th>Modèle</th><th>Phase</th></tr></thead>
+    <tbody>
+      <tr><td>Acheteurs, commerçants, exportateurs</td><td>Stocks disponibles par zone et contacts des vendeurs, avant les autres</td><td>Abonnement mensuel ou paiement par contact</td><td><span class="tag">Lancement</span></td></tr>
+      <tr><td>ONG et projets de sécurité alimentaire</td><td>L'outil déployé à leur nom pour leurs bénéficiaires, et les données de prix collectées</td><td>Licence ou contrat de service par campagne</td><td><span class="tag">Lancement</span></td></tr>
+      <tr><td>Coopératives et unions</td><td>Tableau des prix de leurs membres, alertes, mise en avant de leurs stocks</td><td>Abonnement annuel</td><td><span class="tag">Après pilote</span></td></tr>
+      <tr><td>Microfinance et warrantage</td><td>Producteurs qui veulent stocker et ont besoin d'un crédit garanti par leur stock</td><td>Commission par dossier</td><td><span class="tag later">Phase 2</span></td></tr>
+      <tr><td>Vendeurs de sacs PICS</td><td>Clients qualifiés au moment où ils décident de stocker</td><td>Mise en avant ou commission</td><td><span class="tag later">Phase 2</span></td></tr>
+      <tr><td>Opérateurs mobiles, chambres d'agriculture</td><td>Service utile en zone rurale, diffusion par USSD et SMS</td><td>Partenariat de distribution</td><td><span class="tag later">Phase 2</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Les tarifs seront fixés en FCFA avec les premiers clients, à partir des résultats du pilote.</p>
+</section>
+
+<section>
+  <h2>Le pilote proposé</h2>
+  <p class="lead">Une campagne de vente, avec 2 à 3 coopératives (céréales, sésame ou soja), par exemple autour de Solenzo et Dédougou.</p>
+  <ol class="steps">
+    <li><b>Mois 1 :</b> former un relais prix par coopérative, couvrir les marchés de la zone.</li>
+    <li><b>Mois 2 et 3 :</b> signalements chaque semaine, publication des stocks à vendre, mise en relation avec des acheteurs.</li>
+    <li><b>Fin de pilote :</b> rapport avec des indicateurs mesurés.</li>
+  </ol>
+  <div class="cols">
+    <div class="box"><h3>Prix signalés</h3><p>Nombre par semaine et par marché, délai entre l'observation et l'affichage.</p></div>
+    <div class="box"><h3>Utilisateurs actifs</h3><p>Producteurs qui consultent ou signalent au moins une fois par semaine.</p></div>
+    <div class="box"><h3>FCFA gagnés par sac</h3><p>Cas réels documentés : vente au meilleur marché, ou stockage puis vente plus tard.</p></div>
+  </div>
+</section>
+
+<section class="ask">
+  <h2>Ce que nous recherchons</h2>
+  <ul class="steps">
+    <li>Des <b>coopératives pilotes</b> prêtes à tester l'outil pendant une campagne.</li>
+    <li>Un <b>acheteur</b> qui veut des stocks à jour et des contacts directs.</li>
+    <li>Une <b>ONG ou un projet</b> pour financer le pilote et déployer l'outil auprès de ses bénéficiaires.</li>
+  </ul>
+  <div class="contact">Contact : nom, téléphone, e-mail, à compléter avant l'envoi.</div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+  <p>Sources :</p>
+  <ul>
+    <li><a href="https://shs.cairn.info/article/ECRU_394_0075/pdf?lang=fr">Étude sur le niébé et le stockage en sacs PICS, nord du Burkina (Cairn)</a></li>
+    <li><a href="https://www.alimenterre.org/system/files/ressources/pdf/1072-entretien-2014142-rongead-cedric-rabany-sim-vf.pdf">Prix agricoles par SMS : retard de 5 à 7 jours (RONGEAD)</a></li>
+    <li><a href="https://www.sikafinance.com/marches/burkina-96-milliards-fcfa-pour-securiser-530-000-tonnes-de-produits-agricoles_58927">Plan d'achat direct de 96 milliards FCFA (Sikafinance)</a></li>
+    <li><a href="https://www.oxfam.org/sites/www.oxfam.org/files/file_attachments/rr-warrantage-burkina-faso-141015-fr.pdf">Le warrantage au Burkina Faso (Oxfam)</a></li>
+  </ul>
+</div></footer>
