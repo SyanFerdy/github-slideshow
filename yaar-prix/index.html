@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d5a36">
+<style>body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px)}</style>
+</head>
+<body>
+<title>Yaar Prix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: mobile-first app shell, sticky header, 4 vues, barre d'onglets en bas */
+:root{
+  --bg:#f3f5ef; --surface:#ffffff; --fg:#17251b; --muted:#5b6a5f; --line:#d9e0d4;
+  --brand:#1d5a36; --brand-ink:#ffffff; --millet:#e2a72e; --millet-soft:#fbefd2;
+  --good:#1e7b45; --good-soft:#dcf1e3; --bad:#b4442b; --bad-soft:#f8e1da;
+  --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1712; --surface:#17221b; --fg:#e7eee8; --muted:#9aaa9f; --line:#2a3a2f;
+  --brand:#3f9a63; --brand-ink:#08120c; --millet:#f0bd4f; --millet-soft:#3a2f14;
+  --good:#5fca8a; --good-soft:#163524; --bad:#ec8a72; --bad-soft:#3d1e17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1712; --surface:#17221b; --fg:#e7eee8; --muted:#9aaa9f; --line:#2a3a2f;
+  --brand:#3f9a63; --brand-ink:#08120c; --millet:#f0bd4f; --millet-soft:#3a2f14;
+  --good:#5fca8a; --good-soft:#163524; --bad:#ec8a72; --bad-soft:#3d1e17; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:16px;line-height:1.5;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--brand)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--brand);color:var(--brand-ink)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.01em}
+.logo span{color:var(--millet)}
+.status{margin-left:auto;font-size:.75rem;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16);white-space:nowrap}
+main .wrap{padding-block:20px;display:grid;gap:18px}
+main .wrap>*{min-width:0}
+.view{display:grid;gap:14px;min-width:0}
+.view[hidden]{display:none}
+h1,h2{font-family:var(--display);font-weight:800;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:1.6rem} h2{font-size:1.15rem}
+p{margin:0}
+.lead{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--millet);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.kpi b{display:block;font-family:var(--display);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.list{display:grid;gap:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}
+.row .name{font-weight:600}
+.row .meta{color:var(--muted);font-size:.82rem}
+.row .price{font-family:var(--display);font-weight:800;font-size:1.2rem;text-align:right;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--body);font-weight:500;font-size:.72rem;color:var(--muted)}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--millet)}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.pill.best{background:var(--good-soft);color:var(--good)}
+.pill.low{background:var(--bad-soft);color:var(--bad)}
+.pill.old{background:var(--millet-soft);color:var(--fg)}
+.example{font-size:.8rem;background:var(--millet-soft);border-radius:10px;padding:10px 12px}
+form{display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:6px;font-weight:600;font-size:.9rem;min-width:0}
+label span.hint{font-weight:400;color:var(--muted);font-size:.8rem}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);min-height:46px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 18px;background:var(--brand);color:var(--brand-ink);cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.verdict{border-radius:12px;padding:16px;display:grid;gap:6px}
+.verdict.store{background:var(--good-soft)} .verdict.sell{background:var(--millet-soft)}
+.verdict strong{font-family:var(--display);font-size:1.3rem}
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:520px;height:auto}
+.note{font-size:.8rem;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;background:var(--surface)}
+.card .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card .tel{font-variant-numeric:tabular-nums;font-weight:600;user-select:all}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-block:6px}
+nav.tabs a{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.75rem;font-weight:600}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a[aria-current="page"]{color:var(--brand);background:var(--good-soft)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
+@media (max-width:440px){.kpis{grid-template-columns:1fr 1fr}.kpis .kpi:last-child{grid-column:1/-1}.grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .18s ease-out}@keyframes in{from{opacity:.6;transform:translateY(4px)}}}
+</style>
+
+<header><div class="wrap"><div class="logo">Yaar<span>·</span>Prix</div><div class="status" id="status">Mode hors ligne</div></div></header>
+
+<main><div class="wrap">
+
+<section class="view" id="v-prix">
+  <h1>Prix du marché, signalés par les producteurs</h1>
+  <p class="lead">Médiane des prix signalés ces 21 derniers jours, en FCFA par kg. Comparez avant de vendre.</p>
+  <div class="chips" id="prod-chips" role="group" aria-label="Produit"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="panel"><h2 id="list-title">Par marché</h2><div class="list" id="market-list"></div><div id="example-note"></div></div>
+</section>
+
+<section class="view" id="v-signaler" hidden>
+  <h1>Signaler un prix</h1>
+  <p class="lead">Vous étiez au marché aujourd'hui ? Partagez le prix vu. Chaque signalement aide les producteurs de votre zone.</p>
+  <form class="panel" id="f-prix">
+    <div class="grid2">
+      <label for="p-prod">Produit<select id="p-prod" required></select></label>
+      <label for="p-market">Marché<select id="p-market" required></select></label>
+    </div>
+    <div class="grid2">
+      <label for="p-price">Prix observé (FCFA)<input id="p-price" type="number" inputmode="numeric" min="1" step="1" required placeholder="ex. 17000"></label>
+      <label for="p-unit">Pour quelle quantité ?<select id="p-unit"></select></label>
+    </div>
+    <label for="p-side">Prix de…<select id="p-side"><option value="vente">Vente du producteur (au commerçant)</option><option value="detail">Détail (au consommateur)</option></select></label>
+    <p class="note" id="p-conv">Converti automatiquement en FCFA/kg.</p>
+    <button class="btn" type="submit">Envoyer le prix</button>
+  </form>
+</section>
+
+<section class="view" id="v-stocker" hidden>
+  <h1>Vendre maintenant ou stocker ?</h1>
+  <p class="lead">Après la récolte (octobre-novembre) les prix sont au plus bas. Ils remontent souvent jusqu'à la soudure (juin-août). Calculez votre gain net en stockant.</p>
+  <form class="panel" id="f-stock">
+    <div class="grid2">
+      <label for="s-prod">Produit<select id="s-prod"></select></label>
+      <label for="s-qty">Quantité (sacs de 100 kg)<input id="s-qty" type="number" min="1" step="1" value="10" inputmode="numeric"></label>
+    </div>
+    <div class="grid2">
+      <label for="s-price">Prix proposé aujourd'hui (FCFA/kg)<input id="s-price" type="number" min="1" step="1" inputmode="numeric"></label>
+      <label for="s-store">Mode de stockage<select id="s-store"><option value="pics">Sacs triple fond (PICS)</option><option value="trad">Sac ou grenier classique</option></select></label>
+    </div>
+    <label for="s-bag">Coût d'un sac PICS (FCFA)<span class="hint">Prix local d'un sac PICS de 100 kg. Ignoré en stockage classique.</span><input id="s-bag" type="number" min="0" step="50" value="1500" inputmode="numeric"></label>
+  </form>
+  <div id="s-result" class="panel"></div>
+</section>
+
+<section class="view" id="v-annonces" hidden>
+  <h1>Annonces de vente</h1>
+  <p class="lead">Vendez directement aux acheteurs, sans intermédiaire inutile. Les acheteurs vous appellent.</p>
+  <div class="chips" id="ann-chips" role="group" aria-label="Filtrer par produit"></div>
+  <div id="ann-list" class="list" style="gap:10px"></div>
+  <form class="panel" id="f-ann">
+    <h2>Publier une annonce</h2>
+    <div class="grid2">
+      <label for="a-prod">Produit<select id="a-prod" required></select></label>
+      <label for="a-qty">Quantité (sacs de 100 kg)<input id="a-qty" type="number" min="1" step="1" required inputmode="numeric"></label>
+    </div>
+    <div class="grid2">
+      <label for="a-price">Prix demandé (FCFA/kg)<input id="a-price" type="number" min="1" step="1" required inputmode="numeric"></label>
+      <label for="a-place">Village ou marché<input id="a-place" maxlength="60" required placeholder="ex. Solenzo"></label>
+    </div>
+    <div class="grid2">
+      <label for="a-name">Nom ou groupement<input id="a-name" maxlength="60" required placeholder="ex. Coopérative Wend-Panga"></label>
+      <label for="a-tel">Téléphone<input id="a-tel" type="tel" maxlength="20" required placeholder="ex. 70 00 00 00"></label>
+    </div>
+    <button class="btn" type="submit">Publier l'annonce</button>
+    <p class="note">Votre numéro sera visible par les acheteurs. Les annonces expirent après 30 jours.</p>
+  </form>
+</section>
+
+</div></main>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#prix" data-v="prix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Prix</a>
+  <a href="#signaler" data-v="signaler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Signaler</a>
+  <a href="#stocker" data-v="stocker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9l8-5 8 5v11H4z"/><path d="M9 20v-6h6v6"/></svg>Stocker</a>
+  <a href="#annonces" data-v="annonces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Annonces</a>
+</div></nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Référentiels ---------- */
+const PRODUCTS=[
+  {id:"mais",name:"Maïs",kind:"cereal"},{id:"mil",name:"Mil",kind:"cereal"},
+  {id:"sorgho",name:"Sorgho blanc",kind:"cereal"},{id:"riz",name:"Riz paddy",kind:"cereal"},
+  {id:"niebe",name:"Niébé",kind:"legume"},{id:"arachide",name:"Arachide coque",kind:"cash"},
+  {id:"sesame",name:"Sésame",kind:"cash"},{id:"soja",name:"Soja",kind:"cash"}];
+const MARKETS=["Ouagadougou (Sankaryaré)","Bobo-Dioulasso (Nienéta)","Koudougou","Dédougou","Solenzo","Fada N'Gourma","Pouytenga","Kaya","Ouahigouya","Tenkodogo","Banfora","Diébougou","Gaoua","Manga","Ziniaré","Léo","Djibasso","Dori"];
+const UNITS=[{id:"kg",name:"1 kg",kg:1},{id:"tine",name:"1 tine (≈ 17 kg)",kg:17},{id:"s50",name:"1 sac de 50 kg",kg:50},{id:"s100",name:"1 sac de 100 kg",kg:100}];
+/* Indice saisonnier indicatif (base = novembre, mois de récolte). Index 0 = janvier. */
+const SEASON={
+  cereal:[1.00,1.04,1.08,1.12,1.18,1.25,1.32,1.30,1.15,1.02,1.00,0.98],
+  legume:[1.04,1.10,1.16,1.22,1.30,1.38,1.45,1.42,1.25,1.03,1.00,1.00],
+  cash:  [1.02,1.04,1.06,1.07,1.09,1.10,1.12,1.11,1.06,1.01,1.00,1.00]};
+const MONTHS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+/* Exemples affichés seulement quand aucun prix réel n'existe. Valeurs fictives. */
+const EXAMPLE_BASE={mais:190,mil:260,sorgho:230,riz:220,niebe:420,arachide:330,sesame:780,soja:310};
+const EXAMPLE_SPREAD={"Ouagadougou (Sankaryaré)":1.14,"Bobo-Dioulasso (Nienéta)":1.02,"Koudougou":1.06,"Dédougou":0.93,"Solenzo":0.88,"Fada N'Gourma":1.0,"Pouytenga":1.04,"Kaya":1.12,"Ouahigouya":1.16,"Djibasso":0.9};
+
+const DAY=864e5, WINDOW=21*DAY;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/ | /g," ");
+const prodName=id=>(PRODUCTS.find(p=>p.id===id)||{name:id}).name;
+const ago=ts=>{const d=Math.floor((Date.now()-ts)/DAY);return d<=0?"aujourd'hui":d===1?"hier":"il y a "+d+" j"};
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+
+/* ---------- Stockage : base partagée si disponible, sinon téléphone ---------- */
+const state={mode:"local",prix:[],annonces:[],prod:"mais",annProd:"all",db:null};
+const LS="yaarprix.v1";
+function loadLocal(){const d=safe(()=>JSON.parse(localStorage.getItem(LS)),null)||{};state.prix=d.prix||[];state.annonces=d.annonces||[];}
+function saveLocal(){safe(()=>localStorage.setItem(LS,JSON.stringify({prix:state.prix.slice(-2000),annonces:state.annonces.slice(-500)})));}
+const okPrice=r=>r&&typeof r.prod==="string"&&typeof r.market==="string"&&Number.isFinite(r.kg)&&r.kg>0&&r.kg<100000&&Number.isFinite(r.ts);
+const okAnn=r=>r&&typeof r.prod==="string"&&Number.isFinite(r.price)&&Number.isFinite(r.ts);
+
+async function connectDb(){
+  if(!window.claude||!window.claude.use) return;
+  let db=null; try{db=await window.claude.use("db")}catch(e){}
+  if(!db) return;
+  state.db=db; state.mode="db"; setStatus("Connexion…");
+  const t=setTimeout(()=>setStatus("Réseau lent"),10000);
+  const since=Date.now()-60*DAY;
+  db.collection("prix").where("ts",">=",since).orderBy("ts","desc").limit(1500).onSnapshot(s=>{
+    clearTimeout(t); state.prix=s.docs.map(d=>d.data()).filter(okPrice); setStatus("Prix partagés en direct"); render();
+  },()=>{clearTimeout(t);setStatus("Base indisponible")});
+  db.collection("annonces").where("ts",">=",Date.now()-30*DAY).orderBy("ts","desc").limit(300).onSnapshot(s=>{
+    state.annonces=s.docs.map(d=>d.data()).filter(okAnn); render();
+  },()=>{});
+}
+async function addRecord(coll,rec){
+  if(state.mode==="db"){await state.db.collection(coll).add(rec);}
+  else{state[coll].push(rec);saveLocal();render();}
+}
+function setStatus(t){$("#status").textContent=t}
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,2600)}
+
+/* ---------- Calculs prix ---------- */
+function examples(prod){const b=EXAMPLE_BASE[prod];const now=Date.now();return Object.entries(EXAMPLE_SPREAD).map(([m,f],i)=>({prod,market:m,kg:Math.round(b*f/5)*5,ts:now-(i%5)*DAY,side:"vente",ex:true}))}
+function stats(prod){
+  const now=Date.now();
+  let rows=state.prix.filter(r=>r.prod===prod&&now-r.ts<=WINDOW&&r.side!=="detail");
+  const isEx=rows.length===0; if(isEx) rows=examples(prod);
+  const byM={}; rows.forEach(r=>{(byM[r.market]=byM[r.market]||[]).push(r)});
+  const markets=Object.entries(byM).map(([m,rs])=>({market:m,med:median(rs.map(r=>r.kg)),n:rs.length,last:Math.max(...rs.map(r=>r.ts))})).sort((a,b)=>b.med-a.med);
+  const nat=median(rows.map(r=>r.kg));
+  return {markets,nat,n:rows.length,isEx};
+}
+function currentPrice(prod){const s=stats(prod);return Math.round(s.markets.length?Math.min(...s.markets.map(m=>m.med)):EXAMPLE_BASE[prod])}
+
+/* ---------- Rendu : prix ---------- */
+function chips(el,sel,onPick,withAll){
+  el.innerHTML=(withAll?[{id:"all",name:"Tous"}]:[]).concat(PRODUCTS).map(p=>`<button type="button" class="chip" data-id="${p.id}" aria-pressed="${p.id===sel}">${esc(p.name)}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest(".chip");if(b)onPick(b.dataset.id)};
+}
+function renderPrix(){
+  chips($("#prod-chips"),state.prod,id=>{state.prod=id;safe(()=>localStorage.setItem(LS+".prod",id));render()});
+  const s=stats(state.prod), max=Math.max(...s.markets.map(m=>m.med));
+  const best=s.markets[0], low=s.markets[s.markets.length-1];
+  $("#kpis").innerHTML=`
+    <div class="kpi"><small>Médiane nationale</small><b>${fmt(s.nat)}</b><span class="note">FCFA/kg · ${fmt(s.nat*100)} le sac</span></div>
+    <div class="kpi"><small>Meilleur marché</small><b>${fmt(best.med)}</b><span class="note">${esc(best.market)}</span></div>
+    <div class="kpi"><small>Écart max.</small><b>${fmt(best.med-low.med)}</b><span class="note">FCFA/kg entre marchés, soit ${fmt((best.med-low.med)*100)} par sac</span></div>`;
+  $("#list-title").textContent=prodName(state.prod)+" · par marché";
+  $("#market-list").innerHTML=s.markets.map((m,i)=>{
+    const d=(m.med-s.nat)/s.nat*100;
+    const pill=i===0&&s.markets.length>1?'<span class="pill best">le plus cher</span>':(i===s.markets.length-1&&s.markets.length>1?'<span class="pill low">le moins cher</span>':"");
+    const old=Date.now()-m.last>7*DAY?'<span class="pill old">à confirmer</span>':"";
+    return `<div class="row"><div><div class="name">${esc(m.market)}${pill}${old}</div><div class="meta">${m.n} signalement${m.n>1?"s":""} · dernier ${ago(m.last)} · ${d>=0?"+":""}${Math.round(d)} % vs médiane</div></div>
+      <div class="price">${fmt(m.med)} <small>F/kg</small></div><div class="bar"><i style="width:${Math.max(6,m.med/max*100).toFixed(1)}%"></i></div></div>`}).join("");
+  $("#example-note").innerHTML=s.isEx?`<div class="example"><b>Données d'exemple, non réelles.</b> Aucun prix n'a encore été signalé pour ce produit ces 21 derniers jours. <a href="#signaler">Signalez le premier prix</a> et il remplacera ces exemples.</div>`:"";
+}
+
+/* ---------- Rendu : vendre ou stocker ---------- */
+function renderStock(){
+  const prod=$("#s-prod").value, qtySacs=Math.max(1,+$("#s-qty").value||1), kg=qtySacs*100;
+  const p0=+$("#s-price").value||currentPrice(prod), pics=$("#s-store").value==="pics", bag=Math.max(0,+$("#s-bag").value||0);
+  const idx=SEASON[(PRODUCTS.find(p=>p.id===prod)||{}).kind||"cereal"], m0=new Date().getMonth();
+  const lossPerMonth=pics?0.003:0.02;            // pertes par mois : ~0,3 % en PICS, ~2 % en stockage classique (insectes, humidité)
+  const fixed=pics?qtySacs*bag:0;
+  const sellNow=kg*p0, rows=[];
+  for(let k=1;k<=9;k++){
+    const m=(m0+k)%12, price=p0*idx[m]/idx[m0], left=kg*(1-Math.min(.5,lossPerMonth*k));
+    rows.push({k,m,price,net:left*price-fixed-sellNow,lossKg:kg-left});
+  }
+  const best=rows.reduce((a,b)=>b.net>a.net?b:a);
+  const store=best.net>sellNow*0.05;
+  $("#s-result").innerHTML=`
+    <div class="verdict ${store?"store":"sell"}">
+      <span class="note">${esc(prodName(prod))} · ${qtySacs} sac${qtySacs>1?"s":""} · vente aujourd'hui : ${fmt(sellNow)} FCFA</span>
+      <strong>${store?`Stocker jusqu'en ${MONTHS[best.m]} : environ +${fmt(best.net)} FCFA`:"Vendre maintenant semble plus sûr"}</strong>
+      <span>${store?`Prix attendu ≈ ${fmt(best.price)} F/kg. Pertes estimées : ${fmt(best.lossKg)} kg${pics?`, sacs PICS : ${fmt(fixed)} FCFA`:""}.`:`Le gain attendu en stockant (${fmt(Math.max(0,best.net))} FCFA) ne couvre pas assez les pertes et le risque.`}</span>
+      ${!pics&&store?`<span class="note">Avec des sacs PICS, vos pertes baisseraient fortement. Testez l'option ci-dessus.</span>`:""}
+    </div>
+    <h2>Gain net selon le mois de vente</h2>
+    <div class="chart">${chart(rows)}</div>
+    <p class="note">Besoin d'argent maintenant ? Vendez seulement la part nécessaire et stockez le reste. Estimation fondée sur un profil saisonnier moyen des prix, pas une garantie : une bonne ou mauvaise campagne, l'insécurité ou les décisions de l'État peuvent changer les prix.</p>`;
+}
+function chart(rows){
+  const W=560,H=210,L=56,R=12,T=14,B=34, vals=rows.map(r=>r.net), lo=Math.min(0,...vals), hi=Math.max(1,...vals);
+  const x=i=>L+(i+.5)*(W-L-R)/rows.length, bw=(W-L-R)/rows.length*.62, y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const ticks=[lo,0,hi].filter((v,i,a)=>a.indexOf(v)===i);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gain net par mois de vente">
+    ${ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${v===0?"0":(v>0?"+":"")+fmt(v/1000)+"k"}</text>`).join("")}
+    ${rows.map((r,i)=>{const y0=y(Math.max(0,r.net)),h=Math.abs(y(r.net)-y(0));return `<rect x="${x(i)-bw/2}" y="${y0}" width="${bw}" height="${Math.max(1,h)}" rx="3" fill="${r.net>=0?"var(--good)":"var(--bad)"}"/><text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--muted)">${MONTHS[r.m]}</text>`}).join("")}
+  </svg>`;
+}
+
+/* ---------- Rendu : annonces ---------- */
+function renderAnn(){
+  chips($("#ann-chips"),state.annProd,id=>{state.annProd=id;render()},true);
+  const now=Date.now(), list=state.annonces.filter(a=>now-a.ts<30*DAY&&(state.annProd==="all"||a.prod===state.annProd)).sort((a,b)=>b.ts-a.ts);
+  $("#ann-list").innerHTML=list.length?list.map(a=>{
+    const nat=stats(a.prod).nat, d=Math.round((a.price-nat)/nat*100);
+    return `<div class="card"><div class="top"><b>${esc(prodName(a.prod))} · ${fmt(a.qty)} sac${a.qty>1?"s":""}</b><span class="pill ${d<=0?"best":"old"}">${fmt(a.price)} F/kg</span></div>
+      <div class="meta">${esc(a.place)} · ${esc(a.name)} · publié ${ago(a.ts)}</div>
+      <div>Appeler : <span class="tel">${esc(a.tel)}</span></div></div>`}).join("")
+   :`<div class="panel"><p><b>Aucune annonce pour le moment.</b></p><p class="lead">Les producteurs et coopératives publient ici leurs stocks à vendre. Publiez la première avec le formulaire ci-dessous.</p></div>`;
+}
+
+/* ---------- Navigation ---------- */
+const VIEWS=["prix","signaler","stocker","annonces"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"prix";
+  VIEWS.forEach(n=>{$("#v-"+n).hidden=n!==v});document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="stocker"&&!$("#s-price").dataset.touched)$("#s-price").value=currentPrice($("#s-prod").value);
+  render();window.scrollTo(0,0);}
+function render(){renderPrix();renderAnn();renderStock();}
+
+/* ---------- Formulaires ---------- */
+const opts=a=>a.map(o=>typeof o==="string"?`<option>${esc(o)}</option>`:`<option value="${o.id}">${esc(o.name)}</option>`).join("");
+["#p-prod","#s-prod","#a-prod"].forEach(s=>$(s).innerHTML=opts(PRODUCTS));
+$("#p-market").innerHTML=opts(MARKETS); $("#p-unit").innerHTML=opts(UNITS); $("#p-unit").value="s100";
+function conv(){const p=+$("#p-price").value,u=UNITS.find(u=>u.id===$("#p-unit").value);$("#p-conv").textContent=p?`Soit ${fmt(p/u.kg)} FCFA/kg.`:"Converti automatiquement en FCFA/kg."}
+$("#p-price").oninput=conv;$("#p-unit").onchange=conv;
+$("#f-prix").onsubmit=async e=>{e.preventDefault();
+  const u=UNITS.find(u=>u.id===$("#p-unit").value), kg=+$("#p-price").value/u.kg;
+  if(!(kg>5&&kg<20000)){toast("Prix improbable : vérifiez le montant et l'unité.");return}
+  const rec={prod:$("#p-prod").value,market:$("#p-market").value,kg:Math.round(kg),side:$("#p-side").value,ts:Date.now()};
+  try{await addRecord("prix",rec);safe(()=>localStorage.setItem(LS+".market",rec.market));$("#p-price").value="";conv();state.prod=rec.prod;toast("Prix envoyé. Merci !");location.hash="#prix";}
+  catch(err){toast(err&&err.code==="permission_denied"?"Vous n'avez pas le droit d'écrire ici.":"Envoi impossible. Réessayez.")}};
+$("#f-stock").oninput=e=>{if(e.target.id==="s-price")e.target.dataset.touched="1";if(e.target.id==="s-prod"){delete $("#s-price").dataset.touched;$("#s-price").value=currentPrice(e.target.value)}renderStock()};
+$("#f-ann").onsubmit=async e=>{e.preventDefault();
+  const rec={prod:$("#a-prod").value,qty:Math.max(1,Math.round(+$("#a-qty").value)),price:Math.round(+$("#a-price").value),place:$("#a-place").value.trim().slice(0,60),name:$("#a-name").value.trim().slice(0,60),tel:$("#a-tel").value.replace(/[^\d+ ]/g,"").slice(0,20),ts:Date.now()};
+  if(!rec.tel||rec.price<=0){toast("Vérifiez le prix et le téléphone.");return}
+  try{await addRecord("annonces",rec);e.target.reset();toast("Annonce publiée.");}
+  catch(err){toast("Publication impossible. Réessayez.")}};
+
+/* ---------- Démarrage ---------- */
+loadLocal();
+state.prod=safe(()=>localStorage.getItem(LS+".prod"),null)||"mais";
+const lastM=safe(()=>localStorage.getItem(LS+".market"),null); if(lastM&&MARKETS.includes(lastM))$("#p-market").value=lastM;
+$("#s-price").value=currentPrice("mais");
+window.addEventListener("hashchange",route); route();
+connectDb();
+})();
+</script>
+
+</body>
+</html>
